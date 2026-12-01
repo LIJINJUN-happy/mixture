@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mixture 客户端—网关—后端交互架构",
+    "output": ".archify/architecture-mixture-interactions-20261201-155431/server-interaction-architecture.html",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "git@github.com:LIJINJUN-happy/mixture.git",
+      "provider": "github",
+      "link_mode": "local-only",
+      "revision": "398cd76825b6018de4aa891de33fb914d1e25cca"
+    }
+  },
+  "layout": { "mode": "auto" },
+  "components": [
+    {
+      "id": "client",
+      "type": "external",
+      "label": "游戏客户端",
+      "sublabel": "TCP 或 WebSocket",
+      "explanation": "客户端只连接 Gateway 的对外监听。Gateway 按 workMode 选择 TCP 或 WebSocket，并在接入时执行白名单、denylist 与连接数检查。",
+      "sources": [
+        { "path": "src/gateway_server/launch.go", "line": 266, "end_line": 296, "label": "TCP / WS 模式选择" },
+        { "path": "src/gateway_server/tcp_mode.go", "line": 25, "end_line": 58, "label": "TCP 客户端接入" },
+        { "path": "src/gateway_server/ws_mode.go", "line": 42, "end_line": 70, "label": "WS 客户端接入" }
+      ]
+    },
+    {
+      "id": "gateway",
+      "type": "backend",
+      "label": "Gateway 进程",
+      "sublabel": "接入、切包、协议路由、回送",
+      "tag": "gateway_server",
+      "explanation": "独立进程负责客户端 TCP/WS 接入、包处理和协议号分发。客户端包补上 session ID 后进入后端链路；后端回包按 session ID 找到客户端。Gateway 主动与四类后端建立 TCP 连接并在失败时重试。",
+      "sources": [
+        { "path": "src/gateway_server/launch.go", "line": 26, "end_line": 42, "label": "四类后端连接入口" },
+        { "path": "src/gateway_server/launch.go", "line": 146, "end_line": 168, "label": "TCP 拨号与重试" },
+        { "path": "src/gateway_server/distribute.go", "line": 65, "end_line": 129, "label": "协议分发与 session 路由" }
+      ]
+    },
+    {
+      "id": "actor",
+      "type": "backend",
+      "label": "Actor 进程",
+      "sublabel": "user 模块；现有测试请求链路",
+      "tag": "actor_server",
+      "explanation": "注册 user 模块及 C2STest 处理器。收到测试请求后解码 protobuf、将 Num 加一，使用 DeliveryMsg 发送 S2CTestRet 给对应 Gateway。模块由独立 goroutine 消费自己的有界通道。",
+      "sources": [
+        { "path": "src/actor_server/launch.go", "line": 22, "end_line": 36, "label": "user 模块注册" },
+        { "path": "src/actor_server/user/user_mgr.go", "line": 22, "end_line": 34, "label": "请求与回包" },
+        { "path": "src/common/server_common/server_module.go", "line": 73, "end_line": 108, "label": "模块通道与 goroutine" }
+      ]
+    },
+    {
+      "id": "modularized",
+      "type": "backend",
+      "label": "Modularized 进程",
+      "sublabel": "模块化扩展入口；当前占位模块",
+      "tag": "modularized_server",
+      "explanation": "独立监听进程，使用共享 ServerInfo 和模块运行时；当前 xxx 模块的 C2STestxxx 处理器为空，协议路由配置中也没有面向该进程的 CS 协议。图中的 Gateway 连线表示已配置的进程间 TCP 连接，不代表已有客户端业务流量。",
+      "sources": [
+        { "path": "src/modularized_server/launch.go", "line": 18, "end_line": 36, "label": "进程与占位模块" },
+        { "path": "proto/distribute_config.json", "line": 6, "end_line": 7, "label": "当前 CS 路由为空" },
+        { "path": "src/common/server_common/server_operate.go", "line": 63, "end_line": 91, "label": "共用服务配置" }
+      ]
+    },
+    {
+      "id": "interactive",
+      "type": "backend",
+      "label": "Interactive 进程",
+      "sublabel": "交互服务入口；当前占位模块",
+      "tag": "interactive_server",
+      "explanation": "独立监听进程。Gateway 通过自己的 gate ID 查出对应 interactive 服务 ID，再发起 TCP 连接。当前 xxx 模块处理器为空，协议路由配置中没有面向该进程的 CS 协议。",
+      "sources": [
+        { "path": "src/interactive_server/launch.go", "line": 18, "end_line": 36, "label": "进程与占位模块" },
+        { "path": "src/gateway_server/launch.go", "line": 114, "end_line": 140, "label": "Gateway 对应服务 ID" },
+        { "path": "proto/distribute_config.json", "line": 9, "end_line": 10, "label": "当前 CS 路由为空" }
+      ]
+    },
+    {
+      "id": "web",
+      "type": "backend",
+      "label": "Web 进程",
+      "sublabel": "Web 服务入口；当前占位模块",
+      "tag": "web_server",
+      "explanation": "独立监听进程，通过共享 ServerInfo 接受 Gateway 的 TCP 连接。当前 xxx 模块处理器为空，协议路由配置中没有面向该进程的 CS 协议；此进程名为 web_server，不等于它直接承接客户端 WebSocket，后者仍在 Gateway。",
+      "sources": [
+        { "path": "src/web_server/launch.go", "line": 18, "end_line": 36, "label": "进程与占位模块" },
+        { "path": "proto/distribute_config.json", "line": 17, "end_line": 18, "label": "当前 CS 路由为空" },
+        { "path": "src/gateway_server/launch.go", "line": 130, "end_line": 140, "label": "Web 后端链接配置" }
+      ]
+    },
+    {
+      "id": "mongo",
+      "type": "database",
+      "label": "MongoDB",
+      "sublabel": "后端启动时建立读 / 写客户端",
+      "explanation": "main 在进程分派前调用 MongoDBConnectClientInit；该初始化显式跳过 Gateway 和 robot_test，对四类后端从 SQLite 读取地址，分别建立并校验读写客户端。图中的线表示客户端初始化依赖，不表示当前占位模块已有 MongoDB 业务读写。",
+      "sources": [
+        { "path": "main.go", "line": 44, "end_line": 48, "label": "进程分派前初始化" },
+        { "path": "src/database/mongo_db.go", "line": 31, "end_line": 58, "label": "后端读写客户端" }
+      ]
+    },
+    {
+      "id": "memcache",
+      "type": "database",
+      "label": "Memcached",
+      "sublabel": "后端启动时建立缓存客户端",
+      "explanation": "main 在进程分派前调用 MemCacheConnectClientInit；该初始化显式跳过 Gateway 和 robot_test，对四类后端从 SQLite 读取地址并 Ping 缓存服务。图中的线表示初始化依赖，不表示当前占位模块已有缓存业务读写。",
+      "sources": [
+        { "path": "main.go", "line": 44, "end_line": 48, "label": "进程分派前初始化" },
+        { "path": "src/database/memcache_db.go", "line": 24, "end_line": 49, "label": "后端缓存客户端" }
+      ]
+    }
+  ],
+  "connections": [
+    { "id": "client-request", "from": "client", "to": "gateway", "label": "TCP / WS 请求", "variant": "emphasis" },
+    { "id": "gateway-actor", "from": "gateway", "to": "actor", "label": "C2STest / TCP", "variant": "emphasis" },
+    { "id": "actor-reply", "from": "actor", "to": "gateway", "label": "S2CTestRet", "variant": "emphasis" },
+    { "id": "gateway-reply", "from": "gateway", "to": "client", "label": "按 session ID 回送", "variant": "emphasis" },
+    { "id": "gateway-modularized", "from": "gateway", "to": "modularized", "label": "后端 TCP 连接" },
+    { "id": "gateway-interactive", "from": "gateway", "to": "interactive", "label": "后端 TCP 连接" },
+    { "id": "gateway-web", "from": "gateway", "to": "web", "label": "后端 TCP 连接" },
+    { "id": "actor-mongo", "from": "actor", "to": "mongo", "label": "启动时连接" },
+    { "id": "modularized-mongo", "from": "modularized", "to": "mongo", "label": "启动时连接" },
+    { "id": "interactive-mongo", "from": "interactive", "to": "mongo", "label": "启动时连接" },
+    { "id": "web-mongo", "from": "web", "to": "mongo", "label": "启动时连接" },
+    { "id": "actor-memcache", "from": "actor", "to": "memcache", "label": "启动时连接" },
+    { "id": "modularized-memcache", "from": "modularized", "to": "memcache", "label": "启动时连接" },
+    { "id": "interactive-memcache", "from": "interactive", "to": "memcache", "label": "启动时连接" },
+    { "id": "web-memcache", "from": "web", "to": "memcache", "label": "启动时连接" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "完整可追踪的请求链路",
+      "items": [
+        "客户端 → Gateway：TCP / WS 接入、切包并补 session ID；按协议号选择后端。",
+        "C2STest → actor.user：模块 goroutine 从有界通道取包处理。",
+        "S2CTestRet → Gateway → 客户端：后端经 Gate TCP 连接回包，Gateway 按 session ID 投递。"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "进程连接 ≠ 已实现业务",
+      "items": [
+        "Gateway 主动拨号连接 actor、modularized、interactive、web 四种独立后端进程。",
+        "当前 CS 路由仅配置 C2STest → actor；其余三个后端的 xxx 模块仍为占位处理器。",
+        "客户端伪造 S2S 协议时，Gateway 会拒绝分发。"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "配置与数据依赖",
+      "items": [
+        "各进程按 main.go 的进程名分派；net_sql.db 提供网关 / 后端地址、端口及后端数据源配置。",
+        "协议号与目标服务从 proto 的 allprotocol.json、distribute_config.json 加载；Gateway 用它们路由。",
+        "四类后端启动时初始化 MongoDB 读写客户端与 Memcached 客户端；Gateway 不初始化这两类客户端。"
+      ]
+    }
+  ]
+}
