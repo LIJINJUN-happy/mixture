@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "32ce427d-af41-4461-8fea-5c181da6123a",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Data\\杂七杂八\\mixture\\.archify\\server-interaction-architecture.candidate.json",
+  "output": "C:\\Data\\杂七杂八\\mixture\\.archify\\server-interaction-architecture.html",
+  "specification": {
+    "sha256": "0c2356682ab197d79f1c924bb548e59ca332007f5ba889523950281eadb711e7",
+    "bytes": 9615
+  },
+  "artifact": {
+    "sha256": "80abb2d4a37ed0e65cc9babe17108e22564704f0d94ce7bab05dabc4e593019a",
+    "bytes": 962877
+  }
+}

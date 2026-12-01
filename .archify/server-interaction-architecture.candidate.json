@@ -3,14 +3,14 @@
   "diagram_type": "architecture",
   "meta": {
     "title": "Mixture 客户端—网关—后端交互架构",
-    "output": ".archify/architecture-mixture-interactions-20261201-155431/server-interaction-architecture.html",
+    "output": ".archify/server-interaction-architecture.html",
     "locale": "zh-CN",
     "quality_profile": "showcase",
     "repository": {
       "url": "git@github.com:LIJINJUN-happy/mixture.git",
       "provider": "github",
       "link_mode": "local-only",
-      "revision": "398cd76825b6018de4aa891de33fb914d1e25cca"
+      "revision": "d65d7edc512306bfff0579f6d17a17f9aa2a4023"
     }
   },
   "layout": { "mode": "auto" },

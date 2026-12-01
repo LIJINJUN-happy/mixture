@@ -5,15 +5,15 @@
   "status": "pass",
   "type": "architecture",
   "quality": "showcase",
-  "startedAt": "2026-12-01T08:15:01.814Z",
+  "startedAt": "2026-12-01T08:31:49.721Z",
   "specification": {
-    "path": "C:\\Data\\杂七杂八\\mixture\\.archify\\architecture-mixture-interactions-20261201-155431\\candidate.json",
-    "sha256": "09f15545d7d18a3439234ccda274e9d8d436d76a2b8288df3c0b78deaa365177",
-    "bytes": 9665
+    "path": "C:\\Data\\杂七杂八\\mixture\\.archify\\server-interaction-architecture.candidate.json",
+    "sha256": "0c2356682ab197d79f1c924bb548e59ca332007f5ba889523950281eadb711e7",
+    "bytes": 9615
   },
   "artifact": {
-    "path": "C:\\Data\\杂七杂八\\mixture\\.archify\\architecture-mixture-interactions-20261201-155431\\server-interaction-architecture.html",
-    "sha256": "f784231d0882197d352ca505c63462e3b55419d7f186a781e3713b20907308c7",
+    "path": "C:\\Data\\杂七杂八\\mixture\\.archify\\server-interaction-architecture.html",
+    "sha256": "80abb2d4a37ed0e65cc9babe17108e22564704f0d94ce7bab05dabc4e593019a",
     "bytes": 962877
   },
   "stages": {
@@ -27,8 +27,8 @@
         "C:\\Users\\22311\\.agents\\skills\\archify\\bin\\archify.mjs",
         "deliver",
         "architecture",
-        "C:\\Data\\杂七杂八\\mixture\\.archify\\architecture-mixture-interactions-20261201-155431\\candidate.json",
-        "C:\\Data\\杂七杂八\\mixture\\.archify\\architecture-mixture-interactions-20261201-155431\\server-interaction-architecture.html",
+        "C:\\Data\\杂七杂八\\mixture\\.archify\\server-interaction-architecture.candidate.json",
+        "C:\\Data\\杂七杂八\\mixture\\.archify\\server-interaction-architecture.html",
         "--quality",
         "showcase",
         "--repo-root",
@@ -40,8 +40,8 @@
         "ok": true,
         "command": "validate",
         "specification": {
-          "sha256": "09f15545d7d18a3439234ccda274e9d8d436d76a2b8288df3c0b78deaa365177",
-          "bytes": 9665
+          "sha256": "0c2356682ab197d79f1c924bb548e59ca332007f5ba889523950281eadb711e7",
+          "bytes": 9615
         },
         "validation": {
           "checksPassed": 9,
@@ -56,14 +56,14 @@
     "deliver": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 16862,
+      "durationMs": 16015,
       "command": [
         "C:\\Data\\nodeJS\\install\\node.exe",
         "C:\\Users\\22311\\.agents\\skills\\archify\\bin\\archify.mjs",
         "deliver",
         "architecture",
-        "C:\\Data\\杂七杂八\\mixture\\.archify\\architecture-mixture-interactions-20261201-155431\\candidate.json",
-        "C:\\Data\\杂七杂八\\mixture\\.archify\\architecture-mixture-interactions-20261201-155431\\server-interaction-architecture.html",
+        "C:\\Data\\杂七杂八\\mixture\\.archify\\server-interaction-architecture.candidate.json",
+        "C:\\Data\\杂七杂八\\mixture\\.archify\\server-interaction-architecture.html",
         "--quality",
         "showcase",
         "--repo-root",
@@ -72,18 +72,18 @@
       ],
       "receipt": {
         "schemaVersion": 1,
-        "receiptId": "2c9aa52f-c9d6-4c51-a974-79449b147a5a",
+        "receiptId": "32ce427d-af41-4461-8fea-5c181da6123a",
         "ok": true,
         "command": "deliver",
         "type": "architecture",
-        "input": "C:\\Data\\杂七杂八\\mixture\\.archify\\architecture-mixture-interactions-20261201-155431\\candidate.json",
-        "output": "C:\\Data\\杂七杂八\\mixture\\.archify\\architecture-mixture-interactions-20261201-155431\\server-interaction-architecture.html",
+        "input": "C:\\Data\\杂七杂八\\mixture\\.archify\\server-interaction-architecture.candidate.json",
+        "output": "C:\\Data\\杂七杂八\\mixture\\.archify\\server-interaction-architecture.html",
         "specification": {
-          "sha256": "09f15545d7d18a3439234ccda274e9d8d436d76a2b8288df3c0b78deaa365177",
-          "bytes": 9665
+          "sha256": "0c2356682ab197d79f1c924bb548e59ca332007f5ba889523950281eadb711e7",
+          "bytes": 9615
         },
         "artifact": {
-          "sha256": "f784231d0882197d352ca505c63462e3b55419d7f186a781e3713b20907308c7",
+          "sha256": "80abb2d4a37ed0e65cc9babe17108e22564704f0d94ce7bab05dabc4e593019a",
           "bytes": 962877
         },
         "validation": {
@@ -97,7 +97,7 @@
         "evidence": {
           "verified": true,
           "repository": "git@github.com:LIJINJUN-happy/mixture",
-          "revision": "398cd76825b6018de4aa891de33fb914d1e25cca",
+          "revision": "d65d7edc512306bfff0579f6d17a17f9aa2a4023",
           "references": 22,
           "linkMode": "local-only"
         },
@@ -117,19 +117,19 @@
     "check": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 187,
+      "durationMs": 186,
       "command": [
         "C:\\Data\\nodeJS\\install\\node.exe",
         "C:\\Users\\22311\\.agents\\skills\\archify\\bin\\archify.mjs",
         "check",
-        "C:\\Data\\杂七杂八\\mixture\\.archify\\architecture-mixture-interactions-20261201-155431\\server-interaction-architecture.html",
+        "C:\\Data\\杂七杂八\\mixture\\.archify\\server-interaction-architecture.html",
         "--require-provenance"
       ],
       "receipt": {
         "ok": true,
-        "file": "C:\\Data\\杂七杂八\\mixture\\.archify\\architecture-mixture-interactions-20261201-155431\\server-interaction-architecture.html",
+        "file": "C:\\Data\\杂七杂八\\mixture\\.archify\\server-interaction-architecture.html",
         "artifact": {
-          "sha256": "f784231d0882197d352ca505c63462e3b55419d7f186a781e3713b20907308c7",
+          "sha256": "80abb2d4a37ed0e65cc9babe17108e22564704f0d94ce7bab05dabc4e593019a",
           "bytes": 962877
         },
         "checks": [
@@ -335,18 +335,18 @@
           "issues": []
         },
         "provenance": "current",
-        "deliveryReceiptId": "2c9aa52f-c9d6-4c51-a974-79449b147a5a"
+        "deliveryReceiptId": "32ce427d-af41-4461-8fea-5c181da6123a"
       }
     },
     "browser-check": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 2350,
+      "durationMs": 2315,
       "command": [
         "C:\\Data\\nodeJS\\install\\node.exe",
         "C:\\Users\\22311\\.agents\\skills\\archify\\bin\\archify.mjs",
         "browser-check",
-        "C:\\Data\\杂七杂八\\mixture\\.archify\\architecture-mixture-interactions-20261201-155431\\server-interaction-architecture.html",
+        "C:\\Data\\杂七杂八\\mixture\\.archify\\server-interaction-architecture.html",
         "--json",
         "--require-provenance"
       ],
@@ -359,10 +359,10 @@
         "status": "pass",
         "visualReview": "not-requested",
         "provenance": "current",
-        "deliveryReceiptId": "2c9aa52f-c9d6-4c51-a974-79449b147a5a",
+        "deliveryReceiptId": "32ce427d-af41-4461-8fea-5c181da6123a",
         "artifact": {
-          "path": "C:\\Data\\杂七杂八\\mixture\\.archify\\architecture-mixture-interactions-20261201-155431\\server-interaction-architecture.html",
-          "sha256": "f784231d0882197d352ca505c63462e3b55419d7f186a781e3713b20907308c7",
+          "path": "C:\\Data\\杂七杂八\\mixture\\.archify\\server-interaction-architecture.html",
+          "sha256": "80abb2d4a37ed0e65cc9babe17108e22564704f0d94ce7bab05dabc4e593019a",
           "bytes": 962877
         },
         "state": {
@@ -1080,14 +1080,14 @@
   },
   "diagnostics": [],
   "evidence": {
-    "receipt": "C:\\Data\\杂七杂八\\mixture\\.archify\\architecture-mixture-interactions-20261201-155431\\server-interaction-architecture.finalize.json",
-    "summaryReceipt": "C:\\Data\\杂七杂八\\mixture\\.archify\\architecture-mixture-interactions-20261201-155431\\server-interaction-architecture.finalize-summary.json",
-    "browserCheckReceipt": "C:\\Data\\杂七杂八\\mixture\\.archify\\architecture-mixture-interactions-20261201-155431\\server-interaction-architecture.browser-check.json"
+    "receipt": "C:\\Data\\杂七杂八\\mixture\\.archify\\server-interaction-architecture.finalize.json",
+    "summaryReceipt": "C:\\Data\\杂七杂八\\mixture\\.archify\\server-interaction-architecture.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Data\\杂七杂八\\mixture\\.archify\\server-interaction-architecture.browser-check.json"
   },
   "visualReview": "not-requested",
   "repositoryReferences": {
     "status": "verified",
-    "revision": "398cd76825b6018de4aa891de33fb914d1e25cca",
+    "revision": "d65d7edc512306bfff0579f6d17a17f9aa2a4023",
     "count": 22
   },
   "codeAnalysisOffer": {
@@ -1104,15 +1104,15 @@
         "start",
         "C:\\Data\\杂七杂八\\mixture",
         "--ir",
-        "C:\\Data\\杂七杂八\\mixture\\.archify\\architecture-mixture-interactions-20261201-155431\\candidate.json",
+        "C:\\Data\\杂七杂八\\mixture\\.archify\\server-interaction-architecture.candidate.json",
         "--quality",
         "showcase"
       ]
     },
     "reference": "references/delivery-contract.md#architecture-diagnosis-offer"
   },
-  "finishedAt": "2026-12-01T08:15:22.069Z",
-  "durationMs": 20254,
+  "finishedAt": "2026-12-01T08:32:08.841Z",
+  "durationMs": 19119,
   "update": {
     "status": "current",
     "installedVersion": "3.3.3",
